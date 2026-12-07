@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>oss-kit</title>
+    <meta
+      name="description"
+      content="Pick an open-source license, draft a README, and check the community files a public repository should have."
+    />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c4471a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-size='14' fill='white'%3Eok%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="side">
+        <header class="mast">
+          <div class="brand-row">
+            <span class="seal" aria-hidden="true">ok</span>
+            <h1>oss-kit</h1>
+          </div>
+          <p class="lede">Start or tidy a public repository. Three tools, all in this browser.</p>
+        </header>
+
+        <nav id="tabs" class="tabs" role="tablist" aria-label="Tools">
+          <button type="button" id="tab-license" class="tab" role="tab" data-tab="license" aria-controls="view-license" aria-selected="true">
+            License
+          </button>
+          <button type="button" id="tab-readme" class="tab" role="tab" data-tab="readme" aria-controls="view-readme" aria-selected="false" tabindex="-1">
+            README
+          </button>
+          <button type="button" id="tab-checklist" class="tab" role="tab" data-tab="checklist" aria-controls="view-checklist" aria-selected="false" tabindex="-1">
+            Checklist <span id="tab-count" class="count">0/5</span>
+          </button>
+        </nav>
+
+        <div id="view-license" data-view="license" role="tabpanel" aria-labelledby="tab-license">
+          <p class="intro">Choose a license, then type a year and a copyright holder. Copy the text or download a <code>LICENSE</code> file.</p>
+          <div class="choices" role="radiogroup" aria-label="License">
+            <label class="choice">
+              <input type="radio" name="license-id" value="MIT" checked />
+              <span class="choice-copy">
+                <span class="choice-title">MIT</span>
+                <span class="choice-kind">Permissive</span>
+                <span class="choice-blurb">People may use, change, and share the work, including in closed-source projects, if they keep this notice.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="license-id" value="Apache-2.0" />
+              <span class="choice-copy">
+                <span class="choice-title">Apache-2.0</span>
+                <span class="choice-kind">Permissive, with a patent grant</span>
+                <span class="choice-blurb">Similar freedom to MIT, plus a patent license from contributors and a rule about noting changes.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="license-id" value="GPL-3.0" />
+              <span class="choice-copy">
+                <span class="choice-title">GPL-3.0</span>
+                <span class="choice-kind">Copyleft</span>
+                <span class="choice-blurb">If someone distributes a modified version, they also have to share the source under this same license.</span>
+              </span>
+            </label>
+          </div>
+          <div class="fields">
+            <label class="field">
+              <span>Year</span>
+              <input id="license-year" type="text" inputmode="numeric" maxlength="9" value="2026" autocomplete="off" spellcheck="false" />
+            </label>
+            <label class="field grow">
+              <span>Copyright holder</span>
+              <input id="license-holder" type="text" maxlength="200" placeholder="e.g. Ada Lovelace" autocomplete="off" />
+            </label>
+          </div>
+          <div class="actions">
+            <button type="button" id="license-copy" class="primary" data-label="Copy license">Copy license</button>
+            <button type="button" id="license-download" class="ghost" data-label="Download LICENSE">Download LICENSE</button>
+          </div>
+          <p id="license-note" class="fine"></p>
+        </div>
+
+        <div id="view-readme" data-view="readme" role="tabpanel" aria-labelledby="tab-readme" hidden>
+          <p class="intro">Fill in the short form. The markdown on the right updates as you type, ready to copy or save as <code>README.md</code>.</p>
+          <label class="field">
+            <span>Project name</span>
+            <input id="readme-name" type="text" maxlength="120" placeholder="e.g. harbor" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Description</span>
+            <textarea id="readme-description" rows="2" maxlength="600" placeholder="e.g. A quiet place to keep shared notes."></textarea>
+          </label>
+          <label class="field">
+            <span>Features, one per line</span>
+            <textarea id="readme-features" rows="3" maxlength="1200" placeholder="e.g. Works offline"></textarea>
+          </label>
+          <label class="field">
+            <span>Install command</span>
+            <textarea id="readme-install" rows="2" maxlength="400" placeholder="e.g. npm install" spellcheck="false"></textarea>
+          </label>
+          <label class="field">
+            <span>Run command</span>
+            <textarea id="readme-run" rows="2" maxlength="400" placeholder="e.g. npm start" spellcheck="false"></textarea>
+          </label>
+          <label class="field">
+            <span>License mention</span>
+            <select id="readme-license">
+              <option value="">Leave this section out</option>
+              <option value="MIT">MIT</option>
+              <option value="Apache-2.0">Apache-2.0</option>
+              <option value="GPL-3.0">GPL-3.0</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button type="button" id="readme-copy" class="primary" data-label="Copy markdown">Copy markdown</button>
+            <button type="button" id="readme-download" class="ghost" data-label="Download README.md">Download README.md</button>
+          </div>
+        </div>
+
+        <div id="view-checklist" data-view="checklist" role="tabpanel" aria-labelledby="tab-checklist" hidden>
+          <p class="intro">Tick a file when the repository already has it. Each note says, in plain language, why that file is worth adding.</p>
+          <p class="fine">Marks stay in this browser. Nothing is uploaded.</p>
+          <div class="actions">
+            <button type="button" id="checklist-reset" class="ghost" data-label="Reset ticks">Reset ticks</button>
+          </div>
+        </div>
+
+        <footer class="side-footer">
+          <p>Nothing you type is sent anywhere. This is a drafting tool, not legal advice.</p>
+          <p>Built during MLH Global Hack Week: Open Source Week.</p>
+        </footer>
+      </aside>
+
+      <main class="stage">
+        <section class="editor" data-view="license" aria-label="License preview">
+          <div class="editor-bar">
+            <span class="filename">LICENSE</span>
+            <span id="license-meta" class="meta"></span>
+          </div>
+          <div class="sheet">
+            <pre id="license-preview"></pre>
+          </div>
+        </section>
+
+        <section class="editor" data-view="readme" aria-label="README preview" hidden>
+          <div class="editor-bar">
+            <span class="filename">README.md</span>
+            <span class="meta">Markdown</span>
+          </div>
+          <div class="sheet">
+            <pre id="readme-preview"></pre>
+          </div>
+        </section>
+
+        <section class="doc-wrap" data-view="checklist" aria-label="Community file checklist" hidden>
+          <article class="doc">
+            <header class="doc-head">
+              <h2>Community files</h2>
+              <p id="checklist-progress">0 of 5 files marked</p>
+              <div class="bar" aria-hidden="true"><span id="checklist-bar"></span></div>
+            </header>
+            <ul id="checklist-list" class="checklist"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+    <noscript>
+      <p class="noscript">oss-kit needs JavaScript in this browser. It still runs locally and does not contact a server.</p>
+    </noscript>
+    <script src="js/license-texts.js"></script>
+    <script src="js/licenses.js"></script>
+    <script src="js/readme.js"></script>
+    <script src="js/checklist.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
